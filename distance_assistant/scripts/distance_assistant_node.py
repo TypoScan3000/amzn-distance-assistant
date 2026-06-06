@@ -28,7 +28,7 @@ def parse_array_from_string(list_str, dtype=int):
     """ Create a 1D array from text in string.
     Args:
         list_str: input string holding the array elements.
-            Array elements should be contained in brackets [] and seperated
+            Array elements should be contained in brackets [] and separated
             by comma.
         dtype: data type of the array elements. Default is "int"
     Returns:
@@ -125,7 +125,7 @@ class DistanceAssistant:
         self.max_age = rospy.get_param('~max_age')
 
     def read_manual_calibration_params(self):
-        """ Read precomputed camera extrics parameters from file """
+        """ Read precomputed camera extrinsics parameters from file """
         self.camera_roll = rospy.get_param('~camera_roll') * np.pi / 180.
         self.camera_pitch = rospy.get_param('~camera_pitch') * np.pi / 180.
         self.camera_height = rospy.get_param('~camera_height')
@@ -272,7 +272,7 @@ class DistanceAssistant:
         Rx = np.array([[1, 0, 0], [0, np.cos(pitch), -np.sin(pitch)],
                        [0, np.sin(pitch), np.cos(pitch)]])
 
-        # Rotation around camera's y axis (pointing dawn)
+        # Rotation around camera's y axis (pointing down)
         Ry = np.array([[np.cos(yaw), 0, -np.sin(yaw)], [0, 1, 0],
                        [np.sin(yaw), 0, np.cos(yaw)]])
 
@@ -525,7 +525,7 @@ class DistanceAssistant:
         self.perform_actions(nr_detections_dict)
 
     def rgb_depth_callback(self, rgb_msg, depth_msg):
-        """Callback method for syncronized RGB + Depth image topics.
+        """Callback method for synchronized RGB + Depth image topics.
 
         Runs the person detector on the RGB image,
         checks proximity for each detection and publishes a

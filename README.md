@@ -11,7 +11,7 @@ Inside of the Docker container, this application uses the Robot Operating System
 This project has been run/tested on a machine with the following specifications/software installed:
 
 * Ubuntu 18.04
-    * Other operating systems may also work, but exposing the RealSense camera USB to VMs is incredibly tricky. Thus, a Linux OS with native Docker support is recomended.
+    * Other operating systems may also work, but exposing the RealSense camera USB to VMs is incredibly tricky. Thus, a Linux OS with native Docker support is recommended.
 * An Nvidia GPU
     * The GPU must support CUDA as mentioned below
     * We recommend a GTX 1070 or better
@@ -90,7 +90,7 @@ docker build --network=host . -t distance_assistant/prototype
 ## Camera Mount Instructions
 We suggest to mount the camera between 1.7 and 2.1 meters above the ground and slightly tilted down (~10 degrees) in order to maximize the usable depth sensor FOV.
 
-During the application startup we perform an automated calibration step which computes the camera pitch & roll as well as it's height from the ground plane. Therefore it's important that the camera is stationary and there are no large objects in front of the camera blocking the ground when you launch the application.
+During the application startup we perform an automated calibration step which computes the camera pitch & roll as well as its height from the ground plane. Therefore it's important that the camera is stationary and there are no large objects in front of the camera blocking the ground when you launch the application.
 
 ## Local Execution Instructions
 

@@ -467,13 +467,13 @@ def performDetect(imagePath="data/dog.jpg",
                 # y = shape[0]
                 # yExtent = int(y * bounds[3] / 100)
                 yExtent = int(bounds[3])
-                xEntent = int(bounds[2])
+                xExtent = int(bounds[2])
                 # Coordinates are around the center
                 xCoord = int(bounds[0] - bounds[2] / 2)
                 yCoord = int(bounds[1] - bounds[3] / 2)
                 boundingBox = [[xCoord, yCoord], [xCoord, yCoord + yExtent],
-                               [xCoord + xEntent, yCoord + yExtent],
-                               [xCoord + xEntent, yCoord]]
+                               [xCoord + xExtent, yCoord + yExtent],
+                               [xCoord + xExtent, yCoord]]
                 # Wiggle it around to make a 3px border
                 rr, cc = draw.polygon_perimeter([x[1] for x in boundingBox],
                                                 [x[0] for x in boundingBox],
@@ -677,11 +677,11 @@ class PersonDetector:
             bounds = detections[index][2]
 
             yExtent = int(bounds[3] * y_scale)
-            xEntent = int(bounds[2] * x_scale)
+            xExtent = int(bounds[2] * x_scale)
             # Coordinates are around the center
             top_left_x = max(0, int((bounds[0] - bounds[2] / 2) * x_scale))
             top_left_y = max(0, int((bounds[1] - bounds[3] / 2) * y_scale))
-            bottom_right_x = min(pred_width, top_left_x + xEntent)
+            bottom_right_x = min(pred_width, top_left_x + xExtent)
             bottom_right_y = min(pred_height, top_left_y + yExtent)
             bbox = Bbox(top_left_x, top_left_y, bottom_right_x, bottom_right_y)
             res.append(Detection(score, bbox))
